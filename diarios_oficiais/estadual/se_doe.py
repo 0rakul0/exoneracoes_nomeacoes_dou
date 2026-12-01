@@ -31,7 +31,8 @@ class SeDoeCollector(DailyPdfCollector):
             if not identifier:
                 continue
             supplement = " Suplemento" if item.get("suplemento") else ""
-            section = f"Diario Oficial SE{supplement}"
+            # Identificador evita colisao de duas edicoes/cadernos na mesma data.
+            section = f"Diario Oficial SE{supplement} {identifier}"
             editions.append(Edition(publication_date, section, f"{BASE_URL}/portal/edicoes/download/{identifier}"))
         return editions
 

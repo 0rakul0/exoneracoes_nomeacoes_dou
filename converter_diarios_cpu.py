@@ -15,6 +15,8 @@ config.DOCLING_NUM_THREADS = 6
 config.ENABLE_SPACY_VALIDATION = False
 
 from diarios_oficiais.base import BaseGazetteCollector, Edition
+from diarios_oficiais.integridade import markdown_valido, pdf_valido, instancia_unica
+from diarios_oficiais.estadual.ba_doe import ALL_SECTIONS_MARKER
 BaseGazetteCollector.enable_spacy_validation = False
 
 from diarios_oficiais.fila_processamento import (
@@ -47,10 +49,8 @@ def processar(item: dict, fontes: dict) -> None:
     pdf = Path(item["arquivo"])
     if not pdf.is_file() or pdf.stat().st_size < 8:
         raise FileNotFoundError(f"Fonte nao encontrada: {pdf}")
-    if item["codigo"] != "DOBA":
-        with pdf.open("rb") as arq:
-            if arq.read(5) != b"%PDF-":
-                raise RuntimeError(f"Arquivo nao e PDF: {pdf}")
+    if item["codigo"] != "DOBA" and not pdf_valido(pdf):
+        raise RuntimeError(f"PDF invalido ou incompleto: {pdf}")
 
     coletor = spec.collector_factory()
     edicao = Edition(
@@ -61,17 +61,19 @@ def processar(item: dict, fontes: dict) -> None:
     markdown = coletor.markdown_path_for(edicao)
     if item["codigo"] == "DOBA" and pdf != markdown:
         raise RuntimeError("Fonte HTML da BA nao corresponde ao Markdown esperado")
-    if not markdown.exists() or not markdown.stat().st_size:
+    marcador = ALL_SECTIONS_MARKER if item["codigo"] == "DOBA" else None
+    if not markdown_valido(markdown, marcador) or (
+        item["codigo"] != "DOBA" and markdown.stat().st_mtime_ns < pdf.stat().st_mtime_ns
+    ):
         if item["codigo"] == "DOBA":
             raise RuntimeError("Markdown publico da BA nao encontrado")
         logger.info("Convertendo CPU | %s | %s", item["uf"], pdf)
         try:
             coletor.convert_pdf_to_markdown(pdf, markdown)
-            if not markdown.is_file() or markdown.stat().st_size == 0:
+            if not markdown_valido(markdown):
                 raise RuntimeError("Markdown ausente ou vazio apos conversao")
         except Exception:
-            # Nao manter arquivos MD parcialmente escritos como concluidos.
-            markdown.unlink(missing_ok=True)
+            # A conversao escreve atomicamente; preserva versoes anteriores.
             raise
     else:
         logger.info("Markdown existente | %s", markdown)
@@ -80,16 +82,19 @@ def processar(item: dict, fontes: dict) -> None:
         atos = _parse_acts(spec.parser, coletor, edicao, markdown)
         novos = coletor.write_csv(coletor.yearly_csv_path_for(edicao.publication_date), atos)
         logger.info("Atos gravados: %s | %s", novos, markdown)
-    finalizar(item["arquivo"])
+    finalizar(item["arquivo"], item.get("assinatura"))
 
 
 def executar() -> None:
     fontes = {}
     for uf, specs in STATE_SPECS:
         for spec in specs:
-            # Codigo derivado da classe: nao cria o coletor ate ser necessario.
-            codigo = spec.collector_factory().gazette_code
-            fontes[(uf, codigo)] = spec
+            try:
+                coletor = spec.collector_factory()
+                fontes[(uf, coletor.gazette_code)] = spec
+                coletor.session.close()
+            except Exception:
+                logger.exception("Falha ao inicializar fonte %s; seguindo", uf)
     recuperados = recuperar_interrompidos()
     logger.info("Conversor CPU iniciado; tarefas recuperadas: %s", recuperados)
     while True:
@@ -102,7 +107,7 @@ def executar() -> None:
                 processar(item, fontes)
             except Exception as exc:
                 logger.exception("Falha ao converter %s", item["arquivo"])
-                falhar(item["arquivo"], exc)
+                falhar(item["arquivo"], exc, item.get("assinatura"))
         except KeyboardInterrupt:
             logger.info("Conversor encerrado")
             return
@@ -112,4 +117,5 @@ def executar() -> None:
 
 
 if __name__ == "__main__":
-    executar()
+    with instancia_unica("converter_diarios"):
+        executar()

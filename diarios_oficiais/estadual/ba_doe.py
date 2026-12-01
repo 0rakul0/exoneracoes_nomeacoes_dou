@@ -14,6 +14,7 @@ import urllib3
 
 from diarios_oficiais import config
 from diarios_oficiais.base import BaseGazetteCollector, Edition
+from diarios_oficiais.integridade import markdown_valido, gravar_markdown_atomico
 from diarios_oficiais.estadual.rj_ioerj import edition_slug
 from diarios_oficiais.extracao.engine import parse_acts
 from diarios_oficiais.utils_regex import ba_doe as ba_regexes
@@ -177,10 +178,8 @@ class BaDoeCollector(BaseGazetteCollector):
         return match.group(1)
 
     def load_or_create_markdown(self, edition: Edition, markdown_path: Path) -> str:
-        if markdown_path.exists():
-            existing = markdown_path.read_text(encoding="utf-8", errors="ignore")
-            if ALL_SECTIONS_MARKER in existing:
-                return existing
+        if markdown_valido(markdown_path, ALL_SECTIONS_MARKER):
+            return markdown_path.read_text(encoding="utf-8")
             # As edições antigas foram gravadas somente com EXECUTIVO. Elas
             # precisam ser remontadas para que os demais cadernos entrem no
             # mesmo arquivo sem deixar uma cópia filtrada como fonte atual.
@@ -191,6 +190,7 @@ class BaDoeCollector(BaseGazetteCollector):
         parser.feed(summary)
         parts: list[str] = []
         seen_identifiers: set[str] = set()
+        falhas: list[str] = []
         for identifier, title, folders in parser.links:
             if identifier in seen_identifiers:
                 continue
@@ -199,19 +199,21 @@ class BaDoeCollector(BaseGazetteCollector):
             try:
                 content = html_to_text(self.fetch_text(content_url))
             except Exception as exc:
-                print(f"Falha ao ler materia BA {identifier}: {exc}", file=sys.stderr)
+                falhas.append(f"{identifier}: {exc}")
                 continue
             if not content:
+                falhas.append(f"{identifier}: conteudo vazio")
                 continue
             path_label = " / ".join(folders + ([title.strip()] if title.strip() else []))
             path_label = path_label or f"Materia {identifier}"
             parts.append(f"## {path_label}\n\n{content}")
 
+        if falhas:
+            raise RuntimeError(f"Edicao BA {edition_id} incompleta ({len(falhas)} materias): " + "; ".join(falhas[:5]))
         if not parts:
             raise RuntimeError(f"Nenhuma materia encontrada na edicao BA {edition_id}")
         markdown = self.clean_markdown_text(f"{ALL_SECTIONS_MARKER}\n\n" + "\n\n".join(parts))
-        markdown_path.parent.mkdir(parents=True, exist_ok=True)
-        markdown_path.write_text(markdown, encoding="utf-8")
+        gravar_markdown_atomico(markdown_path, markdown)
         return markdown
 
     def download_edition_pdf(self, edition: Edition, destination: Path) -> Path:

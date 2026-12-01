@@ -1,32 +1,28 @@
 # Download continuo de diarios no Windows sem GPU
 
-Execute **iniciar_download_diarios.bat** com dois cliques. O script chama
-`baixar_diarios_windows.py` sem argumentos. Para executar pelo Python:
-`python baixar_diarios_windows.py`.
+Instale somente as dependencias de download no ambiente virtual:
+```bat
+.venv\Scripts\python.exe -m pip install -r requirements-download.txt
+```
+Execute `iniciar_download_diarios.bat` ou `python baixar_diarios_windows.py`.
+Para converter com Docling, instale tambem `requirements.txt` no ambiente
+de processamento. Se desejar a variante CPU do PyTorch, instale-a antes,
+com o indice oficial de CPU, em ambiente compativel.
 
-## Comportamento
-- Primeiro consulta **hoje em todas as 27 UFs**, depois ontem e anteontem.\n- Em seguida baixa retroativamente todas as edicoes historicas, na ordem de data mais recente para mais antiga, alternando fontes conforme a disponibilidade.\n- Durante a fase historica, reconsulta os tres dias recentes a cada 60 minutos, inclusive se a rodada durar dias.\n- Pula PDFs persistidos e validos; retenta arquivos ausentes ou incompletos.
-- Salva os PDFs oficiais permanentemente em `LAKE/UF/AAAA/MM/nome.pdf`,
-  ao lado do futuro arquivo Markdown da edicao.
-- Reaproveita PDFs existentes com cabecalho valido; baixa novamente arquivos
-  ausentes/incompletos.
-- O DOE-BA exige autenticacao para PDF certificado: baixa o HTML publico e
-  salva seu conteudo em Markdown usando o proprio coletor, sem Docling/OCR.
-- Nao extrai atos nem gera CSVs nesta etapa.
-- Registra progresso em `logs/download_diarios.log`, alem dos arquivos
-  de falhas ja mantidos pelos coletores.
-- Reexecuta nova rodada seis horas **depois de terminar** a anterior.\n- Edite `INTERVALO_ATUALIZACAO_RECENTES_MINUTOS`, `QUANTIDADE_DIAS_RECENTES` e `VERIFICAR_RECENTES_A_CADA_EDICOES` para ajustar a prioridade do acervo recente.
+- Hoje, ontem e anteontem sao consultados sempre, em todas as fontes disponiveis.
+- Historico em ordem decrescente por data, sem aguardar a proxima edicao de uma fonte que falhou.
+- Falhas suspendem apenas a fonte (UF + diario) por 30 minutos; as demais continuam.
+- Rodadas historicas limitadas a 60 minutos entre tarefas. Uma requisicao ou edicao longa pode exceder esse limite.
+- Datas historicas bem-sucedidas ficam em cache SQLite por sete dias (datas vazias por um dia); datas com falha nao entram no cache.
+- A fila existente e migrada automaticamente. Arquivos alterados e concluidos sem Markdown valido ou CSV sao elegiveis a reprocessamento.
+- PDFs precisam de cabecalho e marcador EOF; Markdown vazio e ponteiros Git LFS nao sao aceitos. A validacao nao garante integridade estrutural ou qualidade de OCR.
+- DOE/BA usa HTML oficial e exige sucesso em todas as materias identificadas antes de marcar a edicao completa. Marcadores antigos nao garantem completude.
+- Downloads usam .part e o Markdown e gravado atomicamente.
+- O bloqueio de instancia impede dois downloaders ou dois conversores simultaneos no mesmo checkout. Nao execute rotinas legadas que escrevem os mesmos CSVs ao mesmo tempo.
+- Logs: `logs/download_diarios.log`, `logs/conversao_diarios.log` e `falhas_coleta.csv`.
+- Para interromper, Ctrl+C. Nao apague a fila SQLite durante a execucao.
 
-## Configuracao
-Ajuste as constantes no inicio de `baixar_diarios_windows.py`.
-`PULAR_ANOS_COMPLETOS = False` e importante: os marcadores existentes
-referem-se ao processamento e nao garantem que um PDF foi salvo.
-
-**Observacao:** algumas fontes so disponibilizam HTML ou podem sofrer
-mudancas/bloqueios. O script registra esses erros e continua. O script
-nao usa GPU, mas imports dos coletores podem exigir dependencias
-presentes no `requirements.txt` original, inclusive PyTorch/Docling.
-Sem instalar essas dependencias, use o ambiente ja configurado do projeto.
-
-Mantenha o PC ligado, evite suspensao e nao inicie duas instancias
-apontando para o mesmo LAKE. Para parar, pressione Ctrl+C.
+Portais que exigem login (como o endpoint PDF observado no IOSE/SE)
+continuam sendo registrados como falha; nao se contorna autenticacao.
+A classificacao "sem edicao informada" indica a resposta do catalogo,
+nao uma comprovacao independente de ausencia de publicacao.

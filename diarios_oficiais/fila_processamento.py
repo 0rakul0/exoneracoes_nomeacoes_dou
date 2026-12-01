@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import sqlite3
+from contextlib import closing
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -36,23 +37,76 @@ def conectar() -> sqlite3.Connection:
         ON edicoes (estado, disponivel_em, data_publicacao)
     """)
     db.commit()
+    # Migra a fila existente sem apagar tarefas.
+    db.execute("BEGIN IMMEDIATE")
+    if "assinatura" not in {row["name"] for row in db.execute("PRAGMA table_info(edicoes)")}:
+        db.execute("ALTER TABLE edicoes ADD COLUMN assinatura TEXT NOT NULL DEFAULT ''")
+    db.execute("""
+        CREATE TABLE IF NOT EXISTS datas_coletadas (
+            fonte TEXT NOT NULL,
+            data_publicacao TEXT NOT NULL,
+            revisitar_em TEXT NOT NULL,
+            PRIMARY KEY (fonte, data_publicacao)
+        )
+    """)
+    db.commit()
     return db
 
 
+def assinatura_arquivo(arquivo: Path) -> str:
+    stat = arquivo.stat()
+    return f"{stat.st_size}:{stat.st_mtime_ns}"
+
+
 def registrar(uf: str, codigo: str, data: str, caderno: str, url: str,
-              arquivo: Path) -> None:
+              arquivo: Path, *, reparar: bool = False) -> None:
     agora = datetime.now().isoformat(timespec="seconds")
-    with conectar() as db:
+    assinatura = assinatura_arquivo(arquivo)
+    with closing(conectar()) as db, db:
         db.execute("""
             INSERT INTO edicoes
-            (arquivo, uf, codigo, data_publicacao, caderno, url, atualizado_em)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            (arquivo, uf, codigo, data_publicacao, caderno, url, atualizado_em, assinatura)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(arquivo) DO UPDATE SET
                 uf=excluded.uf, codigo=excluded.codigo,
                 data_publicacao=excluded.data_publicacao,
                 caderno=excluded.caderno, url=excluded.url,
-                atualizado_em=excluded.atualizado_em
-        """, (str(arquivo.resolve()), uf, codigo, data, caderno, url, agora))
+                atualizado_em=CASE WHEN edicoes.estado='processando'
+                    THEN edicoes.atualizado_em ELSE excluded.atualizado_em END,
+                estado=CASE WHEN
+                    (edicoes.assinatura != '' AND edicoes.assinatura != excluded.assinatura)
+                    OR (edicoes.estado='concluido' AND ?)
+                    THEN 'pendente' ELSE edicoes.estado END,
+                tentativas=CASE WHEN
+                    (edicoes.assinatura != '' AND edicoes.assinatura != excluded.assinatura)
+                    OR (edicoes.estado='concluido' AND ?)
+                    THEN 0 ELSE edicoes.tentativas END,
+                disponivel_em=CASE WHEN
+                    (edicoes.assinatura != '' AND edicoes.assinatura != excluded.assinatura)
+                    OR (edicoes.estado='concluido' AND ?)
+                    THEN '1970-01-01T00:00:00' ELSE edicoes.disponivel_em END,
+                assinatura=excluded.assinatura
+        """, (str(arquivo.resolve()), uf, codigo, data, caderno, url, agora,
+              assinatura, reparar, reparar, reparar))
+
+
+def data_em_cache(fonte: str, data: str) -> bool:
+    agora = datetime.now().isoformat(timespec="seconds")
+    with closing(conectar()) as db:
+        return db.execute("""
+            SELECT 1 FROM datas_coletadas
+            WHERE fonte=? AND data_publicacao=? AND revisitar_em>?
+        """, (fonte, data, agora)).fetchone() is not None
+
+
+def registrar_data(fonte: str, data: str, *, tem_edicoes: bool) -> None:
+    # Datas vazias sao reconsultadas mais cedo: portais podem publicar com atraso.
+    revisitar = datetime.now() + timedelta(days=7 if tem_edicoes else 1)
+    with closing(conectar()) as db, db:
+        db.execute("""
+            INSERT INTO datas_coletadas VALUES (?, ?, ?)
+            ON CONFLICT(fonte, data_publicacao) DO UPDATE SET revisitar_em=excluded.revisitar_em
+        """, (fonte, data, revisitar.isoformat(timespec="seconds")))
 
 
 def proxima() -> dict | None:
@@ -78,16 +132,16 @@ def proxima() -> dict | None:
         db.close()
 
 
-def finalizar(arquivo: str) -> None:
-    with conectar() as db:
+def finalizar(arquivo: str, assinatura: str | None = None) -> None:
+    with closing(conectar()) as db, db:
         db.execute("""
             UPDATE edicoes SET estado='concluido', erro='', atualizado_em=?
-            WHERE arquivo=?
-        """, (datetime.now().isoformat(timespec="seconds"), arquivo))
+            WHERE arquivo=? AND estado='processando' AND (? IS NULL OR assinatura=?)
+        """, (datetime.now().isoformat(timespec="seconds"), arquivo, assinatura, assinatura))
 
 
-def falhar(arquivo: str, erro: Exception) -> None:
-    with conectar() as db:
+def falhar(arquivo: str, erro: Exception, assinatura: str | None = None) -> None:
+    with closing(conectar()) as db, db:
         linha = db.execute("SELECT tentativas FROM edicoes WHERE arquivo=?",
                            (arquivo,)).fetchone()
         tentativas = (linha["tentativas"] if linha else 0) + 1
@@ -97,13 +151,13 @@ def falhar(arquivo: str, erro: Exception) -> None:
         db.execute("""
             UPDATE edicoes SET estado='erro', tentativas=?,
                 disponivel_em=?, atualizado_em=?, erro=?
-            WHERE arquivo=?
+            WHERE arquivo=? AND estado='processando' AND (? IS NULL OR assinatura=?)
         """, (tentativas, (agora + timedelta(minutes=minutos)).isoformat(timespec="seconds"),
-              agora.isoformat(timespec="seconds"), str(erro)[:3000], arquivo))
+              agora.isoformat(timespec="seconds"), str(erro)[:3000], arquivo, assinatura, assinatura))
 
 
 def recuperar_interrompidos() -> int:
-    with conectar() as db:
+    with closing(conectar()) as db, db:
         cursor = db.execute("""
             UPDATE edicoes SET estado='pendente', atualizado_em=?
             WHERE estado='processando'

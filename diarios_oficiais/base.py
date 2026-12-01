@@ -25,6 +25,8 @@ import requests
 import pandas as pd
 
 from diarios_oficiais import config
+from diarios_oficiais.integridade import (gravar_markdown_atomico, markdown_valido,
+                                         texto_markdown_valido, pdf_valido)
 from diarios_oficiais.governadores import (
     governador_da_edicao,
     nome_representante_governo,
@@ -211,8 +213,7 @@ class BaseGazetteCollector:
                 )
                 markdown = self.extract_pdf_text_to_markdown(pdf_path)
         markdown = self.clean_markdown_text(markdown)
-        markdown_path.parent.mkdir(parents=True, exist_ok=True)
-        markdown_path.write_text(markdown, encoding="utf-8")
+        gravar_markdown_atomico(markdown_path, markdown)
         return markdown
 
     def clean_markdown_text(self, markdown: str) -> str:
@@ -270,6 +271,9 @@ class BaseGazetteCollector:
                     file=sys.stderr,
                 )
                 result = converter.convert(str(chunk_path))
+                status = getattr(result, "status", None)
+                if status is not None and str(getattr(status, "value", status)).lower() not in {"success"}:
+                    raise RuntimeError(f"Docling retornou status {status} nas paginas {start + 1}-{end}")
                 chunk_markdown = result.document.export_to_markdown().strip()
                 if chunk_markdown:
                     markdown_parts.append(f"<!-- paginas {start + 1}-{end} -->\n\n{chunk_markdown}")
@@ -324,16 +328,18 @@ class BaseGazetteCollector:
         return "\n\n".join(pages).strip()
 
     def load_or_create_markdown(self, edition: Edition, markdown_path: Path) -> str:
-        if markdown_path.exists():
+        if markdown_valido(markdown_path):
             markdown = markdown_path.read_text(encoding="utf-8")
             cleaned_markdown = self.clean_markdown_text(markdown)
             if cleaned_markdown != markdown:
-                markdown_path.write_text(cleaned_markdown, encoding="utf-8")
+                gravar_markdown_atomico(markdown_path, cleaned_markdown)
             return cleaned_markdown
 
         temporary_pdf_path = self.cache_dir / self.state / f"{markdown_path.stem}.pdf"
-        if not temporary_pdf_path.exists():
+        if not pdf_valido(temporary_pdf_path):
             self.download_edition_pdf(edition, temporary_pdf_path)
+        if not pdf_valido(temporary_pdf_path):
+            raise RuntimeError(f"PDF invalido ou incompleto: {temporary_pdf_path}")
         return self.convert_pdf_to_markdown(temporary_pdf_path, markdown_path)
 
     def download_edition_pdf(self, edition: Edition, destination: Path) -> Path:
