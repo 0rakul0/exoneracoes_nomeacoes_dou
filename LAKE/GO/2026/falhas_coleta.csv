@@ -1,0 +1,6 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-11T07:48:31,2026-01-15,Diario Oficial GO 24699,download_pdf,https://diariooficial.abc.go.gov.br/portal/edicoes/download/7019,"Falha ao baixar https://diariooficial.abc.go.gov.br/portal/edicoes/download/7019: HTTPSConnectionPool(host='diariooficial.abc.go.gov.br', port=443): Read timed out. (read timeout=15)"
+2026-11-16T05:14:15,2026-11-13,Diario Oficial GO 24905,processar_edicao,https://diariooficial.abc.go.gov.br/portal/edicoes/download/7443,[Errno 28] No space left on device
+2026-11-16T05:15:27,2026-11-12,Diario Oficial GO 24904 - Suplemento,processar_edicao,https://diariooficial.abc.go.gov.br/portal/edicoes/download/7442,[Errno 28] No space left on device
+2026-11-17T16:45:54,2026-11-17,Diario Oficial GO 24907,processar_edicao,https://diariooficial.abc.go.gov.br/portal/edicoes/download/7447,[Errno 28] No space left on device
+2026-11-19T09:58:38,2026-11-19,Diario Oficial GO 24909,processar_edicao,https://diariooficial.abc.go.gov.br/portal/edicoes/download/7451,[Errno 28] No space left on device

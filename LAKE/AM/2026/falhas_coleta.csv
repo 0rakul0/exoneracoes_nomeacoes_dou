@@ -1,0 +1,13 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-15T23:41:37,2026-11-11,Diario Oficial AM 35823,processar_edicao,https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18272,[Errno 28] No space left on device
+2026-11-16T05:14:05,2026-11-10,Diario Oficial AM 35822,processar_edicao,https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18269,[Errno 28] No space left on device
+2026-11-16T05:15:17,2026-11-09,Diario Oficial AM 35821,processar_edicao,https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18270,[Errno 28] No space left on device
+2026-11-16T11:17:00,2026-11-11,Diario Oficial AM 35823,processar_edicao,https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18272,Cannot read an empty file
+2026-11-16T23:33:54,2026-11-11,Diario Oficial AM 35823,processar_edicao,https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18272,Cannot read an empty file
+2026-11-17T00:34:16,2026-11-11,Diario Oficial AM 35823,processar_edicao,https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18272,Cannot read an empty file
+2026-11-17T01:34:25,2026-11-11,Diario Oficial AM 35823,processar_edicao,https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18272,Cannot read an empty file
+2026-11-17T13:37:03,2026-11-11,Diario Oficial AM 35823,processar_edicao,https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18272,Cannot read an empty file
+2026-11-17T14:39:16,2026-11-11,Diario Oficial AM 35823,processar_edicao,https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18272,Cannot read an empty file
+2026-11-17T15:41:39,2026-11-11,Diario Oficial AM 35823,processar_edicao,https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18272,Cannot read an empty file
+2026-11-17T16:43:54,2026-11-11,Diario Oficial AM 35823,processar_edicao,https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18272,Cannot read an empty file
+2026-11-19T09:55:20,2026-11-13,Diario Oficial AM 35825,processar_edicao,https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18275,[Errno 28] No space left on device

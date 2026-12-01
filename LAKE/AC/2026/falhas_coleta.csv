@@ -1,0 +1,15 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-11T07:47:20,2026-01-15,DJE AC 5967,download_pdf,https://diario.tjac.jus.br/edicoes.php?Ano=2026&Mes=1&PDF=L3Zhci93d3cvUERGL0RFMjAyNjAxMTUucGRm,"Falha ao baixar https://diario.tjac.jus.br/edicoes.php?Ano=2026&Mes=1&PDF=L3Zhci93d3cvUERGL0RFMjAyNjAxMTUucGRm: HTTPSConnectionPool(host='diario.tjac.jus.br', port=443): Read timed out. (read timeout=15)"
+2026-11-16T05:13:56,2026-11-13,DJE AC 6165,processar_edicao,https://diario.tjac.jus.br/edicoes.php?Ano=2026&Mes=11&PDF=L3Zhci93d3cvUERGL0RFMjAyNjExMTMucGRm,[Errno 28] No space left on device
+2026-11-16T05:15:13,2026-11-13,DOE AC Diário Oficial N° 14393 - DOE EXTRA 14393-A 2,processar_edicao,https://diario.ac.gov.br/download.php?arquivo=KEQxQHI3IyEpRE8xNzk0NjA5MDk3MzA0Mi5wZGY=,[Errno 28] No space left on device
+2026-11-16T10:16:44,2026-11-16,DOE AC Caderno atual,processar_edicao,https://diario.ac.gov.br/download.php?arquivo=KEQxQHI3IyEpRE8xNzk0ODMzMjE1MTIwMy5wZGY=,[Errno 28] No space left on device
+2026-11-16T11:16:57,2026-11-16,DOE AC Caderno atual,processar_edicao,https://diario.ac.gov.br/download.php?arquivo=KEQxQHI3IyEpRE8xNzk0ODMzMjE1MTIwMy5wZGY=,Cannot read an empty file
+2026-11-16T23:33:52,2026-11-16,DOE AC Caderno atual,processar_edicao,https://diario.ac.gov.br/download.php?arquivo=KEQxQHI3IyEpRE8xNzk0ODMzMjE1MTIwMy5wZGY=,Cannot read an empty file
+2026-11-17T00:34:14,2026-11-16,DOE AC Caderno atual,processar_edicao,https://diario.ac.gov.br/download.php?arquivo=KEQxQHI3IyEpRE8xNzk0ODMzMjE1MTIwMy5wZGY=,Cannot read an empty file
+2026-11-17T01:34:23,2026-11-16,DOE AC Caderno atual,processar_edicao,https://diario.ac.gov.br/download.php?arquivo=KEQxQHI3IyEpRE8xNzk0ODMzMjE1MTIwMy5wZGY=,Cannot read an empty file
+2026-11-17T13:36:39,2026-11-17,DOE AC Caderno atual,processar_edicao,https://diario.ac.gov.br/download.php?arquivo=KEQxQHI3IyEpRE8xNzk0OTE5MjgxNjIzNy5wZGY=,[Errno 28] No space left on device
+2026-11-17T14:39:14,2026-11-17,DOE AC Caderno atual,processar_edicao,https://diario.ac.gov.br/download.php?arquivo=KEQxQHI3IyEpRE8xNzk0OTE5MjgxNjIzNy5wZGY=,Cannot read an empty file
+2026-11-17T15:41:36,2026-11-17,DOE AC Caderno atual,processar_edicao,https://diario.ac.gov.br/download.php?arquivo=KEQxQHI3IyEpRE8xNzk0OTE5MjgxNjIzNy5wZGY=,Cannot read an empty file
+2026-11-17T16:43:51,2026-11-17,DOE AC Caderno atual,processar_edicao,https://diario.ac.gov.br/download.php?arquivo=KEQxQHI3IyEpRE8xNzk0OTE5MjgxNjIzNy5wZGY=,Cannot read an empty file
+2026-11-19T09:55:04,2026-11-18,DOE AC Diário Oficial N° 14396 - Caderno Principal 1,processar_edicao,https://diario.ac.gov.br/download.php?arquivo=KEQxQHI3IyEpRE8xNzk1MDM3ODU2NjYxNi5wZGY=,[Errno 28] No space left on device
+2026-12-01T11:06:10,2026-11-13,DOE AC Diário Oficial N° 14393 - DOE EXTRA 14393-A 2,processar_edicao,https://diario.ac.gov.br/download.php?arquivo=KEQxQHI3IyEpRE8xNzk0NjA5MDk3MzA0Mi5wZGY=,Cannot read an empty file

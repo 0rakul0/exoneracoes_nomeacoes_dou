@@ -1,0 +1,16 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-16T05:14:03,2026-11-13,Diario Oficial AL 2925 - Suplemento,processar_edicao,https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52001,[Errno 28] No space left on device
+2026-11-16T05:15:15,2026-11-12,Diario Oficial AL 2924 - Suplemento,processar_edicao,https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/51996,[Errno 28] No space left on device
+2026-11-16T07:16:05,2026-11-16,Diario Oficial AL 2926,processar_edicao,https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52002,[Errno 28] No space left on device
+2026-11-16T08:16:20,2026-11-16,Diario Oficial AL 2926,processar_edicao,https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52002,Cannot read an empty file
+2026-11-16T09:16:34,2026-11-16,Diario Oficial AL 2926,processar_edicao,https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52002,Cannot read an empty file
+2026-11-16T10:16:45,2026-11-16,Diario Oficial AL 2926,processar_edicao,https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52002,Cannot read an empty file
+2026-11-16T11:16:58,2026-11-16,Diario Oficial AL 2926,processar_edicao,https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52002,Cannot read an empty file
+2026-11-16T23:33:53,2026-11-16,Diario Oficial AL 2926,processar_edicao,https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52005,Cannot read an empty file
+2026-11-17T00:34:15,2026-11-16,Diario Oficial AL 2926,processar_edicao,https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52005,Cannot read an empty file
+2026-11-17T01:34:24,2026-11-16,Diario Oficial AL 2926,processar_edicao,https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52005,Cannot read an empty file
+2026-11-17T13:37:01,2026-11-17,Diario Oficial AL 2927,processar_edicao,https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52007,[Errno 28] No space left on device
+2026-11-17T14:39:14,2026-11-17,Diario Oficial AL 2927,processar_edicao,https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52007,Cannot read an empty file
+2026-11-17T15:41:37,2026-11-17,Diario Oficial AL 2927,processar_edicao,https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52007,Cannot read an empty file
+2026-11-17T16:43:52,2026-11-17,Diario Oficial AL 2927,processar_edicao,https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52007,Cannot read an empty file
+2026-11-19T09:55:15,2026-11-19,Diario Oficial AL 2929,processar_edicao,https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52019,[Errno 28] No space left on device

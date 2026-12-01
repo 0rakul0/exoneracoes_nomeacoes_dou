@@ -1,0 +1,4 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-10T20:30:43,2026-07-10,Diario Oficial PI 131/2026  SUPLEMENTAR,download_pdf,https://www.diario.pi.gov.br/doe/files/diarios/anexo/8e6e7f0a-1569-44da-9fec-200226e58f44/DOEPI_131_2026.pdf,Falha ao baixar https://www.diario.pi.gov.br/doe/files/diarios/anexo/8e6e7f0a-1569-44da-9fec-200226e58f44/DOEPI_131_2026.pdf: 503 Server Error: Service Unavailable for url: https://www.diario.pi.gov.br/doe/files/diarios/anexo/8e6e7f0a-1569-44da-9fec-200226e58f44/DOEPI_131_2026.pdf
+2026-11-16T05:13:25,2026-11-13,Diario Oficial PI 217/2026,processar_edicao,https://www.diario.pi.gov.br/doe/files/diarios/anexo/ff3c01af-da54-402f-9eb3-cff52db516c7/DOEPI_217_2026.pdf,[Errno 28] No space left on device
+2026-11-16T05:14:46,2026-11-12,Diario Oficial PI 216/2026,processar_edicao,https://www.diario.pi.gov.br/doe/files/diarios/anexo/de9ef6df-9bd5-4c3a-8e98-b0b84c183d55/DOEPI_216_2026.pdf,[Errno 28] No space left on device

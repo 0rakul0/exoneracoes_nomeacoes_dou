@@ -1,0 +1,3 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-16T05:13:44,2026-11-15,Diario Oficial SC 22881 - Edicao Ordinaria,processar_edicao,https://portal.doe.sea.sc.gov.br/repositorio/2026/20261115/Jornal/22881.pdf,[Errno 28] No space left on device
+2026-11-16T05:15:07,2026-11-13,Diario Oficial SC 22880 - Edicao Ordinaria,processar_edicao,https://portal.doe.sea.sc.gov.br/repositorio/2026/20261113/Jornal/22880.pdf,[Errno 28] No space left on device

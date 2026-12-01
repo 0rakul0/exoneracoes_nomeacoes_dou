@@ -1,0 +1,5 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-10T15:54:37,2026-09-11,Diário Oficial Executivo PR 12226,download_pdf,https://www.dioe.pr.gov.br/portal/edicoes/download/17282,"Falha ao baixar https://www.dioe.pr.gov.br/portal/edicoes/download/17282: HTTPSConnectionPool(host='www.dioe.pr.gov.br', port=443): Max retries exceeded with url: /portal/edicoes/download/17282 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))"
+2026-11-11T07:49:38,2026-01-15,Suplemento de Concursos Públicos PR 12066,download_pdf,https://www.dioe.pr.gov.br/portal/edicoes/download/16529,"Falha ao baixar https://www.dioe.pr.gov.br/portal/edicoes/download/16529: HTTPSConnectionPool(host='www.dioe.pr.gov.br', port=443): Read timed out. (read timeout=15)"
+2026-11-16T05:13:28,2026-11-13,Diário Oficial da Assembleia PR 3529,processar_edicao,https://www.dioe.pr.gov.br/portal/edicoes/download/17467,[Errno 28] No space left on device
+2026-11-16T05:14:47,2026-11-13,Suplemento de Concursos Públicos PR 12269,processar_edicao,https://www.dioe.pr.gov.br/portal/edicoes/download/17462,[Errno 28] No space left on device

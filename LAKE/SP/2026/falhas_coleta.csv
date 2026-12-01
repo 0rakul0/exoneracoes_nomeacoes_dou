@@ -1,0 +1,4 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-11T05:17:34,2026-02-12,Executivo - Atos Normativos,download_pdf,http://do-api-publication-pdf.doe.sp.gov.br/v1/editions/3bdbeb7b-3fc8-40fd-81ab-9cf9ae9da258,"Falha ao baixar http://do-api-publication-pdf.doe.sp.gov.br/v1/editions/3bdbeb7b-3fc8-40fd-81ab-9cf9ae9da258: HTTPConnectionPool(host='cache.ipea.gov.br', port=3128): Read timed out. (read timeout=15)"
+2026-11-16T05:13:50,2026-11-13,Executivo - Atos Normativos,processar_edicao,http://do-api-publication-pdf.doe.sp.gov.br/v1/editions/7ad2ffa1-679c-40c7-ac79-b412b9bcfe60,[Errno 28] No space left on device
+2026-11-16T05:15:11,2026-11-13,Executivo - Atos de Pessoal,processar_edicao,http://do-api-publication-pdf.doe.sp.gov.br/v1/editions/7fb26103-d63e-4190-8cda-2d7a8447c271,[Errno 28] No space left on device

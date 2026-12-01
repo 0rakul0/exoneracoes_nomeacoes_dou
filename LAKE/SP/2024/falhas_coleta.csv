@@ -1,0 +1,6 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-14T02:54:12,2024-12-27,Executivo - Atos de Pessoal,download_pdf,http://do-api-publication-pdf.doe.sp.gov.br/v1/editions/0d4bc28f-0a29-4e69-a24f-06004d0379af,[Errno 28] No space left on device
+2026-11-14T10:54:35,2024-12-27,Executivo - Atos de Pessoal,download_pdf,http://do-api-publication-pdf.doe.sp.gov.br/v1/editions/0d4bc28f-0a29-4e69-a24f-06004d0379af,[Errno 28] No space left on device
+2026-11-14T18:51:38,2024-12-27,Executivo - Atos de Pessoal,download_pdf,http://do-api-publication-pdf.doe.sp.gov.br/v1/editions/0d4bc28f-0a29-4e69-a24f-06004d0379af,[Errno 28] No space left on device
+2026-11-15T03:11:42,2024-12-27,Executivo - Atos de Pessoal,download_pdf,http://do-api-publication-pdf.doe.sp.gov.br/v1/editions/0d4bc28f-0a29-4e69-a24f-06004d0379af,[Errno 28] No space left on device
+2026-11-15T11:14:33,2024-12-27,Executivo - Atos de Pessoal,download_pdf,http://do-api-publication-pdf.doe.sp.gov.br/v1/editions/0d4bc28f-0a29-4e69-a24f-06004d0379af,[Errno 28] No space left on device

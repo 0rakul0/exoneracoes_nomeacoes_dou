@@ -1,0 +1,6 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-16T05:10:25,2026-11-13,Diário Oficial do Espírito Santo - Suplemento,processar_edicao,https://ioes.dio.es.gov.br/portal/edicoes/download/11635,[Errno 28] No space left on device
+2026-11-16T05:14:14,2026-11-13,Diário Oficial do Espírito Santo,processar_edicao,https://ioes.dio.es.gov.br/portal/edicoes/download/11633,[Errno 28] No space left on device
+2026-11-16T05:15:26,2026-11-12,Diário Oficial do Espírito Santo,processar_edicao,https://ioes.dio.es.gov.br/portal/edicoes/download/11628,[Errno 28] No space left on device
+2026-11-17T16:45:53,2026-11-17,Diário Oficial do Espírito Santo,processar_edicao,https://ioes.dio.es.gov.br/portal/edicoes/download/11642,Cannot read an empty file
+2026-11-19T09:58:37,2026-11-19,Diário Oficial do Espírito Santo,processar_edicao,https://ioes.dio.es.gov.br/portal/edicoes/download/11652,[Errno 28] No space left on device

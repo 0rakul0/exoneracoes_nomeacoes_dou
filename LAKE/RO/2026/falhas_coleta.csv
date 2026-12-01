@@ -1,0 +1,3 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-16T05:13:35,2026-11-12,Diario Oficial RO,processar_edicao,https://diof.ro.gov.br/data/uploads/2026/11/DOE-12-11-2026.pdf,[Errno 28] No space left on device
+2026-11-16T05:15:00,2026-11-11,Diario Oficial RO,processar_edicao,https://diof.ro.gov.br/data/uploads/2026/11/DOE-11-11-2026.pdf,[Errno 28] No space left on device

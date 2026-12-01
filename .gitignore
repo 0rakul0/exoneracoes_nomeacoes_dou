@@ -7,3 +7,4 @@ __pycache__/
 logs/
 *.log
 /saida/RJ
+diarios_oficiais/estadual/ba_teste.py

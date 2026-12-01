@@ -1,0 +1,4 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-11T07:48:12,2026-01-15,Diario Oficial RN,download_pdf,https://webdisk.diariooficial.rn.gov.br/Jornal/12026-01-15.pdf,"Falha ao baixar https://webdisk.diariooficial.rn.gov.br/Jornal/12026-01-15.pdf: HTTPSConnectionPool(host='webdisk.diariooficial.rn.gov.br', port=443): Read timed out. (read timeout=15)"
+2026-11-16T05:13:34,2026-11-14,Diario Oficial RN,processar_edicao,https://webdisk.diariooficial.rn.gov.br/Jornal/12026-11-14.pdf,[Errno 28] No space left on device
+2026-11-16T05:14:59,2026-11-13,Diario Oficial RN,processar_edicao,https://webdisk.diariooficial.rn.gov.br/Jornal/12026-11-13.pdf,[Errno 28] No space left on device

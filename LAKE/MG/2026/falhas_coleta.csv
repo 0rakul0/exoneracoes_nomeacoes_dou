@@ -1,0 +1,5 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-16T05:12:43,2026-11-14,Diário do Executivo,processar_edicao,https://www.jornalminasgerais.mg.gov.br/api/v1/Caderno/ObterArquivoCadernoPorId?id=331334,[Errno 28] No space left on device
+2026-11-16T05:14:18,2026-11-14,Edição Extra,processar_edicao,https://www.jornalminasgerais.mg.gov.br/api/v1/Caderno/ObterArquivoCadernoPorId?id=331337,[Errno 28] No space left on device
+2026-11-16T05:15:30,2026-11-13,Diário do Executivo,processar_edicao,https://www.jornalminasgerais.mg.gov.br/api/v1/Caderno/ObterArquivoCadernoPorId?id=331316,[Errno 28] No space left on device
+2026-11-17T16:46:27,2026-11-17,Diário do Executivo,processar_edicao,https://www.jornalminasgerais.mg.gov.br/api/v1/Caderno/ObterArquivoCadernoPorId?id=331344,[Errno 28] No space left on device: 'C:\\Users\\b13001972777\\Documents\\GitHub\\exoneracoes_nomeacoes_dou\\.cache\\diarios\\MG\\DOEMG_DIARIO_DO_EXECUTIVO_2026-11-17.pdf'

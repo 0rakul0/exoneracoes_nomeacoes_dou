@@ -1,0 +1,4 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-11T07:47:05,2026-01-15,Diario Oficial RR,download_pdf,https://imprensaoficial.rr.gov.br/_visualizar-doe/?doe=2026%2F01%2Fdoe-20260115.pdf&ipconexao=10.120.164.1&dia=11&mes=11&ano=2026&hora=04%3A55%3A29,"HTTPSConnectionPool(host='imprensaoficial.rr.gov.br', port=443): Read timed out. (read timeout=15)"
+2026-11-16T05:13:38,2026-11-12,Diario Oficial RR,processar_edicao,https://imprensaoficial.rr.gov.br/_visualizar-doe/?doe=2026%2F11%2Fdoe-20261112.pdf&ipconexao=10.120.164.1&dia=16&mes=11&ano=2026&hora=04%3A20%3A47,[Errno 28] No space left on device
+2026-11-16T05:15:01,2026-11-11,Diario Oficial RR,processar_edicao,https://imprensaoficial.rr.gov.br/_visualizar-doe/?doe=2026%2F11%2Fdoe-20261111.pdf&ipconexao=10.120.164.1&dia=16&mes=11&ano=2026&hora=04%3A20%3A47,[Errno 28] No space left on device

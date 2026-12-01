@@ -1,0 +1,3 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-16T05:13:54,2026-11-13,Diario Oficial TO 7182,processar_edicao,https://doe.to.gov.br/diario/5826/download,[Errno 28] No space left on device
+2026-11-16T05:15:12,2026-11-12,Diario Oficial TO 7181,processar_edicao,https://doe.to.gov.br/diario/5825/download,[Errno 28] No space left on device

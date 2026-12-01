@@ -1,0 +1,6 @@
+timestamp,data_publicacao,caderno,etapa,url,erro
+2026-11-11T07:48:49,2026-01-15,Diario Oficial PA,download_pdf,https://www.ioepa.com.br/pages/2026/2026.01.15.DOE.pdf,"Falha ao baixar https://www.ioepa.com.br/pages/2026/2026.01.15.DOE.pdf: HTTPSConnectionPool(host='www.ioepa.com.br', port=443): Read timed out. (read timeout=15)"
+2026-11-16T05:12:59,2026-11-13,Diario Oficial PA,processar_edicao,https://www.ioepa.com.br/pages/2026/2026.11.13.DOE.pdf,[Errno 28] No space left on device
+2026-11-16T05:14:20,2026-11-13,Diario Oficial PA Extra,processar_edicao,https://www.ioepa.com.br/pages/2026/2026.11.13.EXTRA.pdf,[Errno 28] No space left on device
+2026-11-16T05:15:32,2026-11-12,Diario Oficial PA,processar_edicao,https://www.ioepa.com.br/pages/2026/2026.11.12.DOE.pdf,[Errno 28] No space left on device
+2026-11-17T17:16:18,2026-11-17,Diario Oficial PA,processar_edicao,https://www.ioepa.com.br/pages/2026/2026.11.17.DOE.pdf,[Errno 28] No space left on device: 'C:\\Users\\b13001972777\\Documents\\GitHub\\exoneracoes_nomeacoes_dou\\.cache\\diarios\\PA\\DOEPA_DIARIO_OFICIAL_PA_2026-11-17.pdf'
